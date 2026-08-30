@@ -1,0 +1,28 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+import time
+
+ 1. Open the browser and navigate to the page
+driver = webdriver.Chrome()
+driver.get("https://www.wikipedia.org")
+
+# 2. Find the search box and type a query
+search_box = driver.find_element(By.ID, "searchInput")
+search_box.send_keys("Selenium (software)")
+search_box.send_keys(Keys.RETURN)
+
+#3. Wait a moment for the results page to load
+time.sleep(2)
+
+ 4. Verify the result
+page_title = driver.title
+print("Page title after search:", page_title)
+
+if "Selenium" in page_title:
+    print("Test Passed: Search worked and correct page loaded.")
+else:
+    print("Test failed: search result not as expected.")
+
+5. Close the browser
+driver.quit()
